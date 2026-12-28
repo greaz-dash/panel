@@ -52,6 +52,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--ink)
 .login-btn{width:100%;padding:12px;background:var(--blue);color:white;border:none;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,transform .2s var(--ease);}
 .login-btn:hover{background:var(--blue2);transform:translateY(-1px);}
 .login-btn:active{transform:scale(.98);}
+.login-oubli{display:block;width:100%;min-height:46px;margin-top:.35rem;background:none;border:none;color:#8FC2FF;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;}
+.login-oubli:disabled{opacity:.55;cursor:default;}
+.login-ok{color:#86EFAC;font-size:13.5px;line-height:1.5;margin-top:.5rem;display:none;}
 .login-err{color:#fca5a5;font-size:13px;margin-top:.75rem;display:none;}
 
 /* APP */
@@ -427,7 +430,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--ink)
     <input class="login-input" type="password" id="passInput" placeholder="Mot de passe" autocomplete="current-password"
       onkeydown="if(event.key==='Enter')doLogin()">
     <button class="login-btn" id="login-btn" onclick="doLogin()">Se connecter →</button>
-    <div class="login-err" id="loginErr">Identifiants incorrects.</div>
+    <button class="login-oubli" id="login-oubli" type="button" onclick="motDePasseOublie()">Mot de passe oublié ?</button>
+    <div class="login-err" id="loginErr" role="alert">Identifiants incorrects.</div>
+    <div class="login-ok" id="loginOk" role="status"></div>
     <div style="font-size:11px;color:var(--muted);margin-top:1rem;line-height:1.6">
       🔒 Accès réservé aux administrateurs Greaz.
     </div>
@@ -1075,6 +1080,25 @@ function showLoginError(msg){
   e.style.display = "block";
   inp.classList.add("shake");
   setTimeout(function(){ inp.classList.remove("shake"); }, 600);
+}
+
+/* Mot de passe oublié : Firebase envoie un lien par courriel pour en choisir un nouveau */
+async function motDePasseOublie(){
+  var champ = document.getElementById("emailInput"), email = (champ.value||'').trim();
+  var b = document.getElementById("login-oubli"), ok = document.getElementById("loginOk");
+  ok.style.display = "none"; document.getElementById("loginErr").style.display = "none";
+  if(!email){ showLoginError("Écris ton courriel en haut, puis touche « Mot de passe oublié »."); champ.focus(); return; }
+  b.disabled = true; b.textContent = "Envoi...";
+  try {
+    firebase.auth().languageCode = 'fr';
+    try { await firebase.auth().sendPasswordResetEmail(email); }
+    catch(e){ if(e.code !== 'auth/user-not-found') throw e; }   // même message : on ne dit pas quels courriels existent
+    ok.textContent = "Si ce courriel a un accès, un lien vient de partir à " + email + ". Regarde aussi dans tes indésirables.";
+    ok.style.display = "block";
+  } catch(e){
+    showLoginError({ 'auth/invalid-email':"Ce courriel n'est pas valide.", 'auth/too-many-requests':"Trop de demandes. Réessaie dans quelques minutes.", 'auth/network-request-failed':"Pas de connexion internet. Réessaie." }[e.code] || "Le courriel n'est pas parti. Réessaie dans un instant.");
+  }
+  b.disabled = false; b.textContent = "Mot de passe oublié ?";
 }
 
 async function doLogin(){
