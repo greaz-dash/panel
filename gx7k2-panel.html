@@ -414,6 +414,43 @@ body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--ink)
   .tab:active, .tool-btn:active, .abtn:active, button:active{transform:scale(.97);transition:transform .1s}
 }
 </style>
+<style>
+/* ═══ VERSION SIMPLE : 5 boutons. Les anciens onglets sont rangés, rien n'est effacé. ═══ */
+body.simple{background:#fff}
+body.simple .stats-bar,body.simple .tabs-wrap,body.simple .htime,body.simple #admin-email,body.simple .btn-export,body.simple .logout-btn{display:none!important}
+body.simple .header{background:#06080D;padding:.8rem 1.4rem}
+body.simple .content{padding:0 1.4rem 3rem;max-width:1080px;width:100%;margin:0 auto;box-sizing:border-box;overflow:visible}
+body.simple .panel>div[style*="padding:12px 14px;font-size:12.5px"]{display:none!important}
+#z-nav,#z-sub,#z-page,#z-old{display:none}
+body.simple #z-nav{display:flex;gap:4px;justify-content:center;background:#06080D;padding:0 1rem 10px;position:sticky;top:var(--hh,58px);z-index:39}
+#z-nav button{position:relative;display:flex;align-items:center;gap:9px;border:0;background:none;color:#A9B0BD;font:600 15.5px 'DM Sans',sans-serif;padding:11px 18px;border-radius:14px;cursor:pointer;min-height:46px}
+#z-nav svg{width:22px;height:22px}#z-nav button:hover{color:#fff}#z-nav button.on{background:#1C222E;color:#fff}#z-nav button.on svg{color:#5AA8FF}
+#z-nav em,#z-sub em{font-style:normal;font-size:12px;font-weight:700;line-height:20px;min-width:20px;padding:0 6px;box-sizing:border-box;border-radius:11px;background:#E5322D;color:#fff;text-align:center}
+body.simple #z-sub:not(:empty){display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1080px;width:100%;margin:0 auto;box-sizing:border-box;padding:18px 1.4rem 14px}#z-sub::-webkit-scrollbar{display:none}
+#z-sub button{display:flex;align-items:center;gap:7px;flex:none;border:0;border-radius:24px;background:#F1F3F7;color:#3B414C;font:600 15px 'DM Sans',sans-serif;padding:11px 18px;cursor:pointer;min-height:44px}#z-sub button.on{background:#0B0E14;color:#fff}
+body.simple #z-page.on{display:block}
+.z-t{font:800 34px/1.1 'Bricolage Grotesque','DM Sans',sans-serif;letter-spacing:-.035em;color:#0B0E14;margin:30px 0 4px}.z-p{font-size:16.5px;color:#5A606C;margin:0 0 22px}
+.z-h{display:flex;justify-content:space-between;align-items:baseline;font:700 20px 'Bricolage Grotesque','DM Sans',sans-serif;letter-spacing:-.02em;color:#0B0E14;margin:30px 0 6px}.z-h button{border:0;background:none;color:#2F62E8;font:600 15px 'DM Sans',sans-serif;cursor:pointer;min-height:40px}
+.z-r{display:flex;align-items:center;gap:15px;width:100%;border:0;border-bottom:1px solid #E8EAF0;background:none;text-align:left;font-family:'DM Sans',sans-serif;padding:15px 2px;cursor:pointer;color:#0B0E14}.z-r:hover{background:#FAFBFD}
+.z-r i{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font:700 16px 'DM Sans',sans-serif;background:#EAF0FF;color:#2453D6}.z-r i.r{background:#FDE9E7;color:#B4231C}.z-r i.v{background:#E4F6EC;color:#0A7A4E}.z-r i svg{width:23px;height:23px}
+.z-r div{flex:1;min-width:0}.z-r b{display:block;font-size:17px;font-weight:700}.z-r span{display:block;font-size:15px;color:#5A606C;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.z-r small{flex:none;font-size:14.5px;font-weight:600;color:#5A606C}.z-r small.r{color:#B4231C}
+.z-ok{border-radius:28px;background:#06080D;color:#fff;padding:46px 26px;text-align:center;margin-top:8px}.z-ok svg{width:66px;height:66px}.z-ok b{display:block;font:800 28px 'Bricolage Grotesque','DM Sans',sans-serif;letter-spacing:-.03em;margin:14px 0 4px}.z-ok span{font-size:16px;color:#B9C0CD}
+.z-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.z-g button{position:relative;display:grid;justify-items:center;align-content:center;gap:11px;min-height:124px;border:0;border-radius:22px;background:#F4F6FA;color:#0B0E14;font:600 15.5px 'DM Sans',sans-serif;cursor:pointer;padding:10px}.z-g button:hover{background:#EAF0FF}.z-g svg{width:29px;height:29px;color:#2F62E8}.z-g em{position:absolute;top:12px;right:12px;font-style:normal;font-size:12.5px;font-weight:700;line-height:22px;min-width:22px;border-radius:12px;background:#E5322D;color:#fff;text-align:center;padding:0 6px;box-sizing:border-box}
+.z-l{display:block;width:100%;border:0;border-bottom:1px solid #E8EAF0;background:none;text-align:left;font:600 16.5px 'DM Sans',sans-serif;color:#0B0E14;padding:18px 2px;cursor:pointer}.z-l.r{color:#B4231C}
+.z-sel{display:block;width:100%;max-width:320px;min-height:48px;border:0;border-radius:15px;background:#F1F3F7;color:#0B0E14;font:600 16px 'DM Sans',sans-serif;padding:0 15px;cursor:pointer}
+body:not(.simple) .z-sel{display:none}body.simple .z-chips .filter-btn{display:none!important}
+body.simple .search-input{min-height:48px;border-radius:15px;border-color:transparent;background:#F1F3F7;font-size:16px;padding:0 16px}body.simple .tool-btn{min-height:48px;border-radius:15px;font-size:14.5px}
+body.simple .card,body.simple .directory-card{border-radius:20px;box-shadow:none;border-color:#E8EAF0}body.simple .card-top{padding:16px 17px}body.simple .card-name{font-size:17px}body.simple .card-meta{font-size:14.5px}
+body:not(.simple) #z-old{display:inline-block;border:0;border-radius:10px;background:#2F62E8;color:#fff;font:600 13px 'DM Sans',sans-serif;padding:9px 13px;cursor:pointer}
+@media(max-width:760px){
+ body.simple .header{padding:calc(.7rem + env(safe-area-inset-top)) 1.1rem .7rem}
+ body.simple #z-nav{position:fixed;left:0;right:0;top:auto;bottom:0;justify-content:space-between;gap:0;background:#fff;border-top:1px solid #E8EAF0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:60}
+ #z-nav button{flex:1;flex-direction:column;gap:3px;font-size:12px;padding:6px 0;color:#626976;min-height:52px}#z-nav button:hover{color:#626976}#z-nav button.on,#z-nav button.on:hover{background:none;color:#2453D6}#z-nav button.on svg{color:#2453D6}#z-nav svg{width:25px;height:25px}#z-nav em{position:absolute;top:0;left:calc(50% + 5px)}
+ body.simple .content{padding:0 1.1rem calc(100px + env(safe-area-inset-bottom))}body.simple #z-sub:not(:empty){padding:15px 1.1rem 12px}
+ .z-t{font-size:30px;margin-top:24px}.z-g{grid-template-columns:repeat(3,1fr);gap:9px}.z-g button{min-height:106px;font-size:14px;border-radius:19px}.z-sel{max-width:none}
+ body.simple #notif-container{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+}
+</style>
 </head>
 <body>
 
@@ -452,7 +489,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--ink)
 <div class="app" id="app">
 
   <div class="header">
-    <div class="header-logo">Gre<span class="az">az</span> <span style="font-size:12px;font-weight:400;color:rgba(255,255,255,.35);margin-left:6px">Gestion</span> <span style="font-size:10px;font-weight:700;color:#00C26F;background:rgba(0,194,111,.15);padding:2px 8px;border-radius:6px;margin-left:6px">v4.2 🔧</span></div>
+    <div class="header-logo">Gre<span class="az">az</span> <span style="font-size:12px;font-weight:400;color:rgba(255,255,255,.35);margin-left:6px">Gestion</span> <span style="font-size:10px;font-weight:700;color:#00C26F;background:rgba(0,194,111,.15);padding:2px 8px;border-radius:6px;margin-left:6px">v5</span></div>
     <div class="header-right">
       <span class="htime" id="htime"></span>
       <button id="notif-permission-btn" onclick="requestNotifPermission()" title="Active les alertes même quand cet onglet n'est pas ouvert devant toi" style="display:none;position:relative;background:#dc2626;border:1px solid rgba(255,255,255,.15);border-radius:10px;height:38px;padding:0 12px;cursor:pointer;font-size:12px;font-weight:700;color:white;white-space:nowrap">🔔 Activer les alertes</button>
@@ -1066,6 +1103,13 @@ function uploadViaFunction(file, purpose, targetUid, extra){
   });
 }
 
+/* Ce que les gens écrivent sur le site ne doit jamais pouvoir agir comme du code dans le panneau. */
+function propre(v, k){
+  if(typeof v === 'string'){ v = v.replace(/</g,'‹').replace(/>/g,'›'); return /phone|email/.test(k||'') ? v.replace(/["'`]/g,'') : v; }
+  if(Array.isArray(v)) return v.map(function(x){ return propre(x, k); });
+  if(v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype){ var o = {}; Object.keys(v).forEach(function(c){ o[c] = propre(v[c], c); }); return o; }
+  return v;
+}
 var _leads=[], _mecs=[], _rdvs=[], _pendingMecs=[], _directory=[], _claims=[], _affiliates=[];
 var _obdDevices = {};   // deviceId -> {client_uid, label}
 var _obdReadingsRaw = []; // dernières lectures OBD (toutes boîtiers confondus), les plus récentes en premier
@@ -1777,7 +1821,7 @@ function vvKey(make, model, year){
 function loadVehicleValues(){
   var el = document.getElementById('vv-list');
   db.collection('vehicle_values').get().then(function(snap){
-    _vehicleValues = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _vehicleValues = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     _vehicleValues.forEach(function(v){ v.points = (v.points||[]).slice().sort(function(a,b){ return a.km-b.km; }); });
     _vehicleValues.sort(function(a,b){ return (a.make+a.model+a.year).localeCompare(b.make+b.model+b.year); });
     renderVehicleValues();
@@ -2112,7 +2156,7 @@ async function openVehicleValueMatchCheck(){
 
   var combos = await getClientVehicleCombos();
   var vvSnap = await db.collection('vehicle_values').get();
-  var currentValues = vvSnap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+  var currentValues = vvSnap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
 
   var comboKeys = {};
   combos.forEach(function(c){ comboKeys[vvKey(c.make,c.model,c.year)] = c; });
@@ -2266,7 +2310,7 @@ function loadRentalLeads(){
   var el = document.getElementById('rentals-list');
   if(el) el.innerHTML = '<div class="loading"><span class="spinner"></span>Chargement...</div>';
   db.collection('rental_leads').orderBy('created_at','desc').get().then(function(snap){
-    _rentalLeads = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _rentalLeads = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     renderRentalLeads();
     var nouveaux = _rentalLeads.filter(function(r){ return (r.status||'nouveau') === 'nouveau'; }).length;
     var badge = document.getElementById('tbrentals');
@@ -2599,24 +2643,24 @@ async function buildCRM(){
   try {
     if(!_rdvs || !_rdvs.length){
       var rSnap = await db.collection('appointments').get();
-      _rdvs = rSnap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+      _rdvs = rSnap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     }
     if(!_leads || !_leads.length){
       var lSnap = await db.collection('leads').get();
-      _leads = lSnap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+      _leads = lSnap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     }
     // Comptes créés directement sur le site (avec ou sans RDV/demande) — c'est ce qui
     // permet de voir un client qui s'est juste inscrit, sans jamais avoir réservé.
     var accSnap = await db.collection('clients').get();
-    accountClients = accSnap.docs.map(function(d){ return Object.assign({_uid:d.id}, d.data()); });
+    accountClients = accSnap.docs.map(function(d){ return propre(Object.assign({_uid:d.id}, d.data())); });
     // Clients ajoutés manuellement
     var cSnap = await db.collection('clients_crm').get();
-    manualClients = cSnap.docs.map(function(d){ return Object.assign({id:d.id, _manualId:d.id}, d.data()); });
+    manualClients = cSnap.docs.map(function(d){ return propre(Object.assign({id:d.id, _manualId:d.id}, d.data())); });
     // Tâches récurrentes (liste globale) + données internes par client (tâches
     // cochées + notes d'équipe) — jamais vues par le client, affichées sur
     // chaque fiche du répertoire.
     var tplSnap = await db.collection('recurring_task_templates').get();
-    _taskTemplates = tplSnap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); })
+    _taskTemplates = tplSnap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); })
       .sort(function(a,b){ return (a.frequency_months||0)-(b.frequency_months||0) || (a.name||'').localeCompare(b.name||''); });
     var intSnap = await db.collection('crm_client_internal').get();
     _crmInternal = {};
@@ -2626,9 +2670,9 @@ async function buildCRM(){
     try {
       var devSnap = await db.collection('obd_devices').get();
       _obdDevices = {};
-      devSnap.docs.forEach(function(d){ _obdDevices[d.id] = Object.assign({id:d.id}, d.data()); });
+      devSnap.docs.forEach(function(d){ _obdDevices[d.id] = propre(Object.assign({id:d.id}, d.data())); });
       var readSnap = await db.collection('obd_readings').orderBy('synced_at','desc').limit(200).get();
-      _obdReadingsRaw = readSnap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+      _obdReadingsRaw = readSnap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     } catch(eObd){
       // Pas bloquant — le répertoire reste utilisable même si la collection OBD
       // n'existe pas encore ou n'est pas accessible.
@@ -3976,7 +4020,7 @@ function dossierOnServiceChange(){
 function loadDossierRecords(){
   if(!_dossierUid) return;
   db.collection('service_history').where('client_uid','==',_dossierUid).get().then(function(snap){
-    var records = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    var records = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     records.sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); });
     renderDossierList(records);
   }).catch(function(e){
@@ -4153,7 +4197,7 @@ var _chatThreadUnsub = null;
 
 function loadChatList(){
   db.collection('chats').orderBy('last_at','desc').get().then(function(snap){
-    _chatConvos = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _chatConvos = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     renderChatList();
   }).catch(function(e){
     console.log('Chat list:', e);
@@ -4344,7 +4388,7 @@ function titreFiche(l){
 function loadLeads(){
   document.getElementById("clients-list").innerHTML = '<div class="loading"><span class="spinner"></span>Chargement...</div>';
   db.collection("leads").get().then(function(snap){
-    _leads = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _leads = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     _leads.sort(function(a,b){
       var da = a.created_at&&a.created_at.toDate ? a.created_at.toDate() : new Date(0);
       var db2 = b.created_at&&b.created_at.toDate ? b.created_at.toDate() : new Date(0);
@@ -4470,7 +4514,7 @@ function attachFactureToLead(leadId, inputEl){
 function loadMecApps(){
   document.getElementById("mec-list").innerHTML = '<div class="loading"><span class="spinner"></span>Chargement...</div>';
   db.collection("mechanic_applications").get().then(function(snap){
-    _mecs = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _mecs = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     _mecs.sort(function(a,b){
       var da = a.created_at&&a.created_at.toDate ? a.created_at.toDate() : new Date(0);
       var db2 = b.created_at&&b.created_at.toDate ? b.created_at.toDate() : new Date(0);
@@ -4579,7 +4623,7 @@ function mecCard(m){
 function loadAppointments(){
   document.getElementById("rdv-list").innerHTML = '<div class="loading"><span class="spinner"></span>Chargement...</div>';
   db.collection("appointments").get().then(function(snap){
-    _rdvs = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _rdvs = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     _rdvs.sort(function(a,b){
       var da = a.created_at&&a.created_at.toDate ? a.created_at.toDate() : new Date(0);
       var db2 = b.created_at&&b.created_at.toDate ? b.created_at.toDate() : new Date(0);
@@ -4898,8 +4942,8 @@ function loadAnnuaireData(){
     db.collection("mechanics_public").get()
   ]).then(function(results){
     var integreSnap = results[0], pubSnap = results[1];
-    var integreList = integreSnap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
-    _directory = pubSnap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    var integreList = integreSnap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
+    _directory = pubSnap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
 
     var publishedIds = _directory.map(function(d){ return d.id; });
     _pendingMecs = integreList.filter(function(m){ return publishedIds.indexOf(m.id) === -1; });
@@ -5381,7 +5425,7 @@ async function geocodeAll(force){
   btn.disabled = true;
 
   var snap = await db.collection('mechanics_public').get();
-  var toFix = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); })
+  var toFix = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); })
     .filter(function(data){
       if(force) return true; // re-géocode TOUT
       return !data.lat || !data.lng || isNaN(parseFloat(data.lat));
@@ -5499,7 +5543,7 @@ var PARTNER_CATS = {
 function loadPartnersAdmin(){
   document.getElementById("partners-admin-list").innerHTML = '<div class="loading"><span class="spinner"></span>Chargement...</div>';
   db.collection("partners").get().then(function(snap){
-    _partners = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _partners = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     _partners.sort(function(a,b){
       var da = a.created_at&&a.created_at.toDate ? a.created_at.toDate() : new Date(0);
       var db2 = b.created_at&&b.created_at.toDate ? b.created_at.toDate() : new Date(0);
@@ -5718,7 +5762,7 @@ async function scanCitiesToFix(){
 
   // Charger tout l'annuaire si pas déjà fait
   var snap = await db.collection('mechanics_public').get();
-  var all = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+  var all = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
 
   // Garages à corriger : ville "Autre"/vide MAIS avec GPS valide
   var toFix = all.filter(function(d){
@@ -6051,7 +6095,7 @@ function loadClaims(){
   var el = document.getElementById('claims-list');
   el.innerHTML = '<div class="loading"><span class="spinner"></span>Chargement...</div>';
   db.collection('claims').get().then(function(snap){
-    _claims = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _claims = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     _claims.sort(function(a,b){
       var da = a.created_at&&a.created_at.toDate ? a.created_at.toDate() : new Date(0);
       var db2 = b.created_at&&b.created_at.toDate ? b.created_at.toDate() : new Date(0);
@@ -6147,7 +6191,7 @@ function loadAffiliates(){
   var el = document.getElementById('affiliates-list');
   el.innerHTML = '<div class="loading"><span class="spinner"></span>Chargement...</div>';
   db.collection('affiliates').get().then(function(snap){
-    _affiliates = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _affiliates = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     document.getElementById('tb6').textContent = _affiliates.filter(function(a){ return a.active!==false; }).length;
     renderAffiliates();
     syncAffiliateStats();   // met à jour les compteurs que l'affilié voit dans son espace
@@ -6457,7 +6501,7 @@ var ROLES = {
 function loadTeam(){
   var el = document.getElementById('team-list');
   db.collection('admins').get().then(function(snap){
-    _team = snap.docs.map(function(d){ return Object.assign({uid:d.id}, d.data()); });
+    _team = snap.docs.map(function(d){ return propre(Object.assign({uid:d.id}, d.data())); });
     if(isFounder()){
       document.getElementById('tb7').textContent = _team.length;
       renderTeam();
@@ -6650,7 +6694,7 @@ function loadWorkflow(){
   var el = document.getElementById('workflow-list');
   el.innerHTML = '<div class="loading"><span class="spinner"></span>Chargement...</div>';
   db.collection('workflow').get().then(function(snap){
-    _workflow = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _workflow = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     // Remplir le filtre "propriétaire" pour le fondateur
     if(isFounder()){
       var sel = document.getElementById('wf-filter-owner');
@@ -7115,7 +7159,7 @@ function loadJobsAdmin(){
   var el = document.getElementById('jobs-admin-list');
   if(el) el.innerHTML = '<div class="loading"><span class="spinner"></span>Chargement...</div>';
   db.collection('jobs').get().then(function(snap){
-    _jobsAdmin = snap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _jobsAdmin = snap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     renderJobsAdmin();
     updateJobsBadge();
   }).catch(function(e){
@@ -7379,11 +7423,11 @@ async function loadFlottesAdmin(){
   if(el) el.innerHTML = '<div class="loading"><span class="spinner"></span>Chargement...</div>';
   try {
     var fSnap = await db.collection('fleets').get();
-    _fleets = fSnap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _fleets = fSnap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     var vSnap = await db.collection('fleet_vehicles').get();
-    _fleetVehicles = vSnap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _fleetVehicles = vSnap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     var dSnap = await db.collection('fleet_drivers').get();
-    _fleetDrivers = dSnap.docs.map(function(d){ return Object.assign({id:d.id}, d.data()); });
+    _fleetDrivers = dSnap.docs.map(function(d){ return propre(Object.assign({id:d.id}, d.data())); });
     var badge = document.getElementById('tbflottes');
     if(badge) badge.textContent = _fleets.length;
     renderFlottesAdmin();
@@ -7647,6 +7691,74 @@ if('serviceWorker' in navigator){
     }).catch(function(e){ console.log('SW:', e); });
   });
 }
+</script>
+<script>
+/* ═══ VERSION SIMPLE du panneau. Elle range les anciens onglets dans 5 boutons, sans toucher aux données. ═══ */
+(function(){
+ var $=function(i){return document.getElementById(i)},E=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var S=function(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
+ var I={jour:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/>',clients:'<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 5.300a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/>',garages:'<path d="M4 20V9.500L12 4l8 5.500V20M8 20v-6.500h8V20M8 16.700h8"/>',argent:'<rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10.500h18M7 15h3"/>',plus:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/>',
+  camion:'<path d="M2.500 6.500h11v10h-11zM13.500 10h4l4 3.500v3h-8z"/><circle cx="7" cy="17.500" r="2"/><circle cx="17" cy="17.500" r="2"/>',cle:'<circle cx="8" cy="15" r="4.500"/><path d="m11.200 11.800 8.300-8.300M16 7l3 3"/>',cible:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/>',mega:'<path d="M4 10v4h3l8 4.500v-13L7 10ZM18.500 9.500a4 4 0 0 1 0 5"/>',lieu:'<path d="M12 21.500s7-6.300 7-11.500a7 7 0 0 0-14 0c0 5.200 7 11.500 7 11.500Z"/><circle cx="12" cy="10" r="2.500"/>',graphe:'<path d="M5 20V11M12 20V4M19 20v-6"/>',liste:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',outil:'<path d="M14.500 6.300a4.200 4.200 0 0 1 5.200-1.200l-2.600 2.600 1.700 1.700 2.600-2.600a4.200 4.200 0 0 1-5.600 5.300l-7.600 7.600a2 2 0 0 1-2.800-2.800l7.600-7.600a4.200 4.200 0 0 1 1.500-3Z"/>'};
+ var G={clients:[['clients','Demandes'],['crm','Fiches'],['rdv','Rendez-vous'],['chat','Messages']],garages:[['annuaire','Annuaire'],['mec','Candidatures'],['claims','Réclamations'],['jobs','Travaux confiés']],argent:[['membres','Abonnés'],['market','Prix du marché']]};
+ var P=[['flottes','Flottes','camion'],['rentals','Location d\'autos','cle'],['affiliates','Affiliés','cible'],['partners','Partenaires','mega'],['cities','Villes','lieu'],['traffic','Visites du site','graphe'],['workflow','Suivi des tâches','liste'],['team','Équipe','clients']];
+ var ici='jour',last={clients:'clients',garages:'annuaire',argent:'membres'},prets={};
+ var ok=function(t){var x=$('tab-'+t);return !!x&&x.style.display!=='none'};
+ var hd=document.querySelector('.header'),nv=document.createElement('nav');nv.id='z-nav';nv.setAttribute('aria-label','Menu');hd.insertAdjacentElement('afterend',nv);
+ var sb=document.createElement('div');sb.id='z-sub';nv.insertAdjacentElement('afterend',sb);
+ var pg=document.createElement('div');pg.id='z-page';document.querySelector('.content').insertAdjacentElement('afterbegin',pg);
+ document.querySelector('.header-right').insertAdjacentHTML('afterbegin','<button id="z-old" onclick="zMode(true)">Version simple</button>');
+ function groupe(t){for(var g in G)if(G[g].some(function(x){return x[0]===t}))return g;return 'plus'}
+
+ /* ce qui attend une réponse */
+ var jour=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ function attend(){var L=_leads.filter(function(l){return ['urgent','rappel','nouveau'].indexOf(statutLead(l))>-1}),o={urgent:0,rappel:1,nouveau:2};L.sort(function(a,b){return o[statutLead(a)]-o[statutLead(b)]});var j=jour();
+  return {L:L,M:_chatConvos.filter(function(c){return c.unread_by_admin}),R:_rdvs.filter(function(r){var s=r.status||'en_attente';return s==='en_attente'||(r.date===j&&s==='confirme')}).sort(function(a,b){return (a.date||'')<(b.date||'')?-1:1}),
+   C:_claims.filter(function(c){return !c.status||c.status==='pending'}).length,K:_mecs.filter(function(m){return !m.status||m.status==='nouveau'}).length,A:_rentalLeads.filter(function(r){return (r.status||'nouveau')==='nouveau'}).length,W:_leads.filter(function(l){return l.status==='attente_abonnement'}).length}}
+ var bad=function(n){return n?'<em>'+(n>99?'99+':n)+'</em>':''};
+ function menu(){var a=attend(),N={jour:a.L.length+a.M.length+a.R.length,garages:a.C+a.K};
+  nv.innerHTML=[['jour','Aujourd\'hui'],['clients','Clients'],['garages','Garages'],['argent','Argent'],['plus','Plus']].map(function(x){return '<button data-z="'+x[0]+'" class="'+(ici===x[0]?'on':'')+'"'+(ici===x[0]?' aria-current="page"':'')+'>'+S(I[x[0]])+x[1]+bad(N[x[0]]||0)+'</button>'}).join('');
+  var act=(document.querySelector('.panel.act')||{}).id||'',n={clients:a.L.length,rdv:a.R.length,chat:a.M.length,mec:a.K,claims:a.C};
+  sb.innerHTML=G[ici]?G[ici].filter(function(x){return ok(x[0])}).map(function(x){return '<button data-s="'+x[0]+'" class="'+(act==='panel-'+x[0]?'on':'')+'">'+x[1]+bad(n[x[0]]||0)+'</button>'}).join(''):'';var c=sb.querySelector('.on');sb.scrollLeft=c?Math.max(0,c.offsetLeft-sb.offsetLeft-60):0}
+ var hh=function(){document.body.style.setProperty('--hh',hd.offsetHeight+'px')};addEventListener('resize',hh);
+ var ini=function(n){return E((n||'?').trim().split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toUpperCase())};
+ var row=function(k,id,ic,cl,t,s,r,rc){return '<button class="z-r" data-k="'+k+'" data-id="'+E(id)+'"><i class="'+cl+'">'+ic+'</i><div><b>'+E(t)+'</b><span>'+E(s)+'</span></div>'+(r?'<small class="'+(rc||'')+'">'+E(r)+'</small>':'')+'</button>'};
+ var bloc=function(t,A,f,all){return A.length?'<div class="z-h"><span>'+t+'</span>'+(A.length>5?'<button data-k="'+all+'">Voir les '+A.length+'</button>':'')+'</div>'+A.slice(0,5).map(f).join(''):''};
+ function dt(d){if(!d)return 'Sans date';if(d===jour())return 'Aujourd\'hui';try{return new Date(d+'T12:00:00').toLocaleDateString('fr-CA',{day:'numeric',month:'short'})}catch(x){return d}}
+ function auj(){var a=attend(),n=a.L.length+a.M.length+a.R.length,h=new Date().getHours(),nom=((_team||[]).filter(function(m){return currentAdmin&&m.uid===currentAdmin.uid})[0]||{}).name||'',v=[];
+  if(a.K)v.push(row('mec','',S(I.outil),'','Candidatures de mécaniciens','Ils attendent une réponse',a.K));if(a.C)v.push(row('claims','',S(I.garages),'','Garages qui réclament leur fiche','À vérifier avant d\'accepter',a.C));if(a.A)v.push(row('rentals','',S(I.cle),'','Clients qui veulent louer leur auto','Nouvelles demandes',a.A));if(a.W)v.push(row('attente','',S(I.argent),'','Clients envoyés vers le paiement','Vérifie si certains avaient droit à leur demande gratuite',a.W));
+  if(!prets.leads){pg.innerHTML='<h1 class="z-t">Un instant</h1><p class="z-p">On charge ta journée.</p>';return}
+  pg.innerHTML='<h1 class="z-t">'+(h<5||h>=18?'Bonsoir':'Bonjour')+(nom?' '+E(nom.split(' ')[0]):'')+'</h1><p class="z-p">'+(n?n+(n>1?' choses attendent':' chose attend')+' une réponse de toi.':'Personne n\'attend après toi.')+'</p>'
+   +(n?'':'<div class="z-ok"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#12A56B"/><path d="M25 43.500 37 55l23-25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Ta journée est faite</b><span>Les nouvelles demandes apparaîtront ici.</span></div>')
+   +bloc('Clients à répondre',a.L,function(l){var s=statutLead(l),v=[l.vehicle_make,l.vehicle_model].filter(Boolean).join(' ');return row('lead',l.id,ini(l.client_name),s==='nouveau'?'':'r',l.client_name||'Client',[estFiche(l)?titreFiche(l):l.source==='deuxieme-avis'?'Demande un 2e avis':(l.problem&&l.problem!=='Non précisé'?l.problem:'Demande'),v].filter(Boolean).join(', '),{urgent:'Urgent',rappel:'À rappeler',nouveau:'Nouveau'}[s],s==='nouveau'?'':'r')},'clients')
+   +bloc('Messages non lus',a.M,function(c){return row('msg',c.id,ini(c.client_name),'',c.client_name||'Client',c.last_message||'','')},'chat')
+   +bloc('Rendez-vous',a.R,function(r){var c=((r.client_prenom||'')+' '+(r.client_nom||'')).trim()||r.client_name||'Client';return row('rdv',r.id,ini(c),(r.status==='confirme')?'v':'',c,[r.problem&&r.problem!=='Non précisé'?r.problem:'',r.mechanic_name].filter(Boolean).join(', ')||'Rendez-vous',(r.status==='confirme'?'':'À confirmer, ')+dt(r.date))},'rdvs')
+   +(v.length?'<div class="z-h"><span>Quand tu as le temps</span></div>'+v.join(''):'')}
+ function plus(){var a=attend();pg.innerHTML='<h1 class="z-t">Plus</h1><p class="z-p">Ce que tu utilises moins souvent.</p><div class="z-g">'+P.filter(function(x){return ok(x[0])}).map(function(x){return '<button data-k="'+x[0]+'">'+S(I[x[2]])+x[1]+(x[0]==='rentals'&&a.A?'<em>'+a.A+'</em>':'')+'</button>'}).join('')+'</div>'+(canManageDirectory()?'<button class="z-l" data-k="csv">Télécharger mes données (CSV)</button>':'')+'<button class="z-l" data-k="old">Revenir à l\'ancien affichage</button><button class="z-l r" data-k="out">Me déconnecter</button>'}
+ function page(p){ici=p;document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('act')});pg.classList.add('on');p==='jour'?auj():plus();menu();scrollTo(0,0);if(p==='jour'){loadChatList();try{clearNotifCount()}catch(x){}}}
+ var sw=window.switchTab;window.switchTab=function(t){pg.classList.remove('on');ici=groupe(t);if(G[ici])last[ici]=t;sw.apply(this,arguments);menu();if(simple())scrollTo(0,0)};
+ function refresh(){menu();if(pg.classList.contains('on')&&ici==='jour')auj()}
+ /* se met à jour dès que les données arrivent */
+ [['updateStats',0],['renderLeads','leads'],['renderChatList',0],['renderClaims',0],['renderRdv',0],['renderMecs',0]].forEach(function(x){var o=window[x[0]];if(typeof o==='function')window[x[0]]=function(){var r=o.apply(this,arguments);if(x[1])prets[x[1]]=1;try{refresh()}catch(e){console.log('Version simple:',e)}return r}});
+ function carte(tab,id,f){switchTab(tab);f();setTimeout(function(){var b=$('body-'+id),c=$('card-'+id);if(b)b.classList.add('open');if(b||c)(c||b.parentNode).scrollIntoView({block:'start'});if(simple())scrollBy(0,-130)},60)}
+ function tous(p){var s=document.querySelector('#panel-'+p+' .z-sel');if(s)s.selectedIndex=0;return document.querySelector('#panel-'+p+' .filter-btn')}
+ nv.onclick=function(e){var b=e.target.closest('[data-z]');if(!b)return;var z=b.dataset.z;z==='jour'||z==='plus'?page(z):switchTab(ok(last[z])?last[z]:G[z].filter(function(x){return ok(x[0])})[0][0])};
+ sb.onclick=function(e){var b=e.target.closest('[data-s]');if(b)switchTab(b.dataset.s)};
+ pg.onclick=function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.dataset.k,id=b.dataset.id;
+  if(k==='lead')carte('clients',id,function(){_leadsSearch='';filterLeads('all',tous('clients'))});
+  else if(k==='rdv')carte('rdv',id,function(){_rdvSearch='';filterRdv('all',tous('rdv'))});
+  else if(k==='rdvs')switchTab('rdv');
+  else if(k==='msg'){switchTab('chat');openChatThread(id)}
+  else if(k==='attente'){switchTab('clients');var s=document.querySelector('#panel-clients .z-sel');if(s)s.value='attente';filterLeads('attente_abonnement')}
+  else if(k==='csv')exportCSV();else if(k==='old')zMode(false);else if(k==='out')logout();else switchTab(k)};
+
+ /* les longues rangées de filtres deviennent un seul menu */
+ document.querySelectorAll('.panel .toolbar').forEach(function(t){var B=[].slice.call(t.querySelectorAll('.filter-btn'));if(B.length<4)return;var s=document.createElement('select');s.className='z-sel';s.setAttribute('aria-label','Filtrer');B.forEach(function(b,i){s.add(new Option(b.textContent.replace(/^[^A-Za-zÀ-ÿ]+/,''),String(i)))});if(t.closest('#panel-clients'))s.add(new Option('Envoyés vers le paiement','attente'));s.selectedIndex=Math.max(0,B.findIndex(function(b){return b.classList.contains('act')}));s.onchange=function(){s.value==='attente'?filterLeads('attente_abonnement'):B[+s.value].click()};t.classList.add('z-chips');t.appendChild(s)});
+
+ function simple(){return document.body.classList.contains('simple')}
+ window.zMode=function(o){document.body.classList.toggle('simple',o);try{localStorage.setItem('greaz_panneau_simple',o?'1':'0')}catch(x){}if(o)page('jour');else{pg.classList.remove('on');switchTab('clients')}};
+ var veut='1';try{veut=localStorage.getItem('greaz_panneau_simple')||'1'}catch(x){}document.body.classList.toggle('simple',veut!=='0');
+ var it=window.init;window.init=function(){var r=it.apply(this,arguments);hh();if(simple())page('jour');else menu();return r};
+})();
 </script>
 </body>
 </html>
